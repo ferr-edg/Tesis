@@ -1,0 +1,221 @@
+id_transaccion,fecha,hora,monto,metodo_pago,categoria,cantidad_productos,caja
+T039,2026-09-01,09:56,72.93,Tarjeta,Electrónica,4,Caja 3
+T105,2026-09-01,10:40,26.83,Efectivo,Limpieza,8,Caja 3
+T055,2026-09-01,10:50,74.74,Efectivo,Electrónica,2,Caja 2
+T012,2026-09-01,13:53,3.42,Efectivo,Golosinas,1,Caja 2
+T098,2026-09-01,15:41,73.65,Tarjeta,Electrónica,8,Caja 1
+T104,2026-09-01,16:08,8.38,Efectivo,Limpieza,5,Caja 3
+T171,2026-09-01,17:02,3.44,Tarjeta,Golosinas,5,Caja 1
+T110,2026-09-01,17:27,1009.63,Efectivo,Abarrotes,3,Caja 1
+T194,2026-09-01,18:26,5.45,Efectivo,Golosinas,5,Caja 2
+T027,2026-09-01,19:40,3.11,Efectivo,Bebidas,1,Caja 2
+T053,2026-09-01,20:51,15.97,Yape,Bebidas,3,Caja 1
+T159,2026-09-02,08:02,15.83,Plin,Abarrotes,5,Caja 1
+T177,2026-09-02,09:05,37.46,Efectivo,Aseo personal,2,Caja 3
+T127,2026-09-02,09:14,30.22,Tarjeta,Alimentos,2,Caja 3
+T057,2026-09-02,11:25,3.35,Efectivo,Bebidas,6,Caja 2
+T091,2026-09-02,13:00,28.7,Yape,Alimentos,7,Caja 2
+T061,2026-09-02,14:00,9.2,Efectivo,Limpieza,4,Caja 3
+T058,2026-09-02,14:43,25.32,Plin,Limpieza,6,Caja 2
+T076,2026-09-02,14:44,5.26,Yape,Bebidas,3,Caja 2
+T151,2026-09-02,15:02,22.19,Yape,Alimentos,6,Caja 2
+T206,2026-09-02,15:06,17.37,Plin,Bebidas,6,Caja 3
+T170,2026-09-02,15:28,36.61,Tarjeta,Alimentos,6,Caja 2
+T049,2026-09-02,15:35,12.36,Tarjeta,Limpieza,7,Caja 1
+T002,2026-09-02,16:05,31.44,Efectivo,Aseo personal,7,Caja 1
+T038,2026-09-02,16:05,3.85,Efectivo,Bebidas,3,Caja 3
+T043,2026-09-02,16:16,29.74,Plin,Alimentos,3,Caja 1
+T108,2026-09-02,17:19,5.24,Plin,Bebidas,2,Caja 3
+T142,2026-09-02,17:43,10.97,Efectivo,Bebidas,3,Caja 3
+T045,2026-09-02,18:06,117.64,Efectivo,Electrónica,3,Caja 3
+T197,2026-09-02,20:10,13.98,Tarjeta,Limpieza,2,Caja 3
+T209,2026-09-02,20:40,26.73,Efectivo,Aseo personal,6,Caja 3
+T186,2026-09-03,01:38,208.25,Yape,Limpieza,2,Caja 1
+T165,2026-09-03,08:03,26.71,Efectivo,Aseo personal,6,Caja 3
+T016,2026-09-03,08:55,14.55,Efectivo,Abarrotes,2,Caja 3
+T111,2026-09-03,11:16,1.23,Efectivo,Electrónica,37,Caja 1
+T048,2026-09-03,12:02,32.93,Efectivo,Alimentos,1,Caja 3
+T028,2026-09-03,12:42,28.97,Efectivo,Alimentos,8,Caja 3
+T095,2026-09-03,13:01,8.35,Yape,Golosinas,8,Caja 2
+T087,2026-09-03,13:10,15.46,Yape,Aseo personal,2,Caja 2
+T050,2026-09-03,16:02,36.83,Tarjeta,Aseo personal,6,Caja 2
+T004,2026-09-03,17:17,21.02,Yape,Abarrotes,1,Caja 3
+T015,2026-09-03,17:25,26.29,Efectivo,Aseo personal,6,Caja 3
+T143,2026-09-03,18:15,93.56,Plin,Electrónica,8,Caja 1
+T010,2026-09-03,18:41,15.81,Tarjeta,Aseo personal,2,Caja 3
+T167,2026-09-03,20:57,28.91,Efectivo,Limpieza,1,Caja 1
+T026,2026-09-04,09:21,20.18,Tarjeta,Alimentos,1,Caja 3
+T154,2026-09-04,09:29,1260.14,Efectivo,Electrónica,3,Caja 3
+T175,2026-09-04,09:54,38.17,Tarjeta,Alimentos,4,Caja 2
+T086,2026-09-04,10:30,2.68,Tarjeta,Golosinas,2,Caja 2
+T164,2026-09-04,11:07,25.14,Efectivo,Alimentos,8,Caja 3
+T034,2026-09-04,11:10,42.57,Tarjeta,Alimentos,7,Caja 2
+T029,2026-09-04,11:50,7.34,Yape,Golosinas,8,Caja 1
+T046,2026-09-04,12:38,2.71,Yape,Golosinas,4,Caja 3
+T051,2026-09-04,13:57,3.63,Yape,Bebidas,1,Caja 3
+T162,2026-09-04,14:17,108.51,Tarjeta,Electrónica,1,Caja 2
+T040,2026-09-04,17:36,25.83,Plin,Alimentos,6,Caja 3
+T149,2026-09-04,17:51,151.84,Efectivo,Electrónica,6,Caja 3
+T085,2026-09-04,18:02,9.26,Plin,Aseo personal,1,Caja 1
+T067,2026-09-04,20:15,10.52,Efectivo,Limpieza,5,Caja 1
+T070,2026-09-04,20:56,41.46,Yape,Alimentos,2,Caja 1
+T124,2026-09-04,23:42,141.5,Tarjeta,Electrónica,8,Caja 2
+T125,2026-09-05,08:13,21.59,Tarjeta,Aseo personal,5,Caja 2
+T126,2026-09-05,08:40,23.0,Yape,Aseo personal,4,Caja 3
+T145,2026-09-05,09:28,25.04,Plin,Aseo personal,6,Caja 3
+T158,2026-09-05,09:40,3.44,Plin,Golosinas,8,Caja 3
+T153,2026-09-05,10:16,11.05,Plin,Golosinas,8,Caja 3
+T082,2026-09-05,10:55,33.21,Efectivo,Alimentos,8,Caja 2
+T190,2026-09-05,12:13,12.25,Yape,Alimentos,3,Caja 2
+T041,2026-09-05,12:25,17.37,Tarjeta,Aseo personal,3,Caja 2
+T116,2026-09-05,12:28,119.69,Tarjeta,Electrónica,2,Caja 3
+T196,2026-09-05,14:33,9.54,Efectivo,Bebidas,2,Caja 3
+T079,2026-09-05,14:34,94.6,Tarjeta,Electrónica,4,Caja 2
+T106,2026-09-05,15:21,20.67,Plin,Limpieza,3,Caja 2
+T188,2026-09-05,16:07,13.82,Tarjeta,Limpieza,6,Caja 3
+T139,2026-09-05,17:04,115.74,Tarjeta,Electrónica,4,Caja 1
+T147,2026-09-05,17:22,19.83,Plin,Alimentos,5,Caja 1
+T112,2026-09-05,17:30,32.53,Efectivo,Abarrotes,5,Caja 3
+T220,2026-09-05,18:36,1178.12,Efectivo,Electrónica,3,Caja 3
+T036,2026-09-05,19:50,19.42,Efectivo,Limpieza,8,Caja 1
+T066,2026-09-05,20:57,915.45,Efectivo,Bebidas,3,Caja 3
+T062,2026-09-05,23:54,132.58,Yape,Limpieza,2,Caja 2
+T031,2026-09-06,01:06,122.27,Tarjeta,Aseo personal,1,Caja 1
+T121,2026-09-06,09:30,33.87,Tarjeta,Aseo personal,6,Caja 3
+T103,2026-09-06,09:53,4.11,Efectivo,Golosinas,4,Caja 1
+T168,2026-09-06,10:07,3.76,Efectivo,Golosinas,1,Caja 1
+T152,2026-09-06,10:12,28.18,Yape,Limpieza,3,Caja 3
+T059,2026-09-06,12:02,11.71,Tarjeta,Bebidas,2,Caja 3
+T203,2026-09-06,12:29,21.7,Efectivo,Limpieza,8,Caja 2
+T183,2026-09-06,12:44,8.78,Plin,Limpieza,5,Caja 1
+T176,2026-09-06,14:26,1065.11,Efectivo,Limpieza,2,Caja 1
+T084,2026-09-06,15:01,30.54,Plin,Limpieza,1,Caja 1
+T185,2026-09-06,16:13,2.11,Tarjeta,Alimentos,25,Caja 3
+T009,2026-09-06,18:53,23.9,Efectivo,Abarrotes,6,Caja 1
+T018,2026-09-06,18:56,30.78,Yape,Aseo personal,5,Caja 1
+T078,2026-09-06,19:01,121.77,Tarjeta,Electrónica,7,Caja 2
+T099,2026-09-06,19:15,13.98,Tarjeta,Limpieza,5,Caja 2
+T155,2026-09-07,01:35,124.96,Efectivo,Abarrotes,6,Caja 1
+T005,2026-09-07,10:13,27.01,Efectivo,Abarrotes,6,Caja 1
+T169,2026-09-07,10:16,4.56,Efectivo,Golosinas,1,Caja 3
+T122,2026-09-07,13:26,40.31,Efectivo,Alimentos,8,Caja 3
+T077,2026-09-07,15:26,26.54,Efectivo,Abarrotes,1,Caja 2
+T146,2026-09-07,15:54,44.52,Efectivo,Abarrotes,5,Caja 2
+T189,2026-09-07,16:42,26.57,Efectivo,Aseo personal,5,Caja 3
+T109,2026-09-07,17:50,98.26,Yape,Electrónica,4,Caja 2
+T213,2026-09-07,18:58,172.6,Tarjeta,Electrónica,2,Caja 3
+T141,2026-09-07,20:03,13.52,Efectivo,Alimentos,5,Caja 1
+T094,2026-09-08,09:17,74.37,Efectivo,Electrónica,8,Caja 3
+T097,2026-09-08,11:05,1.11,Yape,Golosinas,4,Caja 3
+T013,2026-09-08,11:58,23.39,Efectivo,Abarrotes,6,Caja 2
+T180,2026-09-08,13:06,24.21,Efectivo,Limpieza,4,Caja 1
+T172,2026-09-08,14:43,52.36,Tarjeta,Abarrotes,2,Caja 1
+T100,2026-09-08,14:47,6.84,Efectivo,Golosinas,6,Caja 2
+T065,2026-09-08,14:50,15.75,Tarjeta,Limpieza,6,Caja 3
+T144,2026-09-08,15:16,41.9,Yape,Abarrotes,1,Caja 2
+T072,2026-09-08,15:42,16.67,Plin,Abarrotes,6,Caja 3
+T187,2026-09-08,15:42,9.69,Tarjeta,Aseo personal,7,Caja 2
+T021,2026-09-08,16:58,11.49,Tarjeta,Golosinas,1,Caja 1
+T128,2026-09-08,19:18,61.56,Tarjeta,Electrónica,5,Caja 2
+T023,2026-09-08,20:34,50.8,Efectivo,Abarrotes,3,Caja 3
+T205,2026-09-08,20:36,26.84,Efectivo,Alimentos,4,Caja 3
+T204,2026-09-09,09:39,33.27,Tarjeta,Alimentos,7,Caja 3
+T129,2026-09-09,10:24,9.85,Plin,Bebidas,4,Caja 3
+T178,2026-09-09,10:35,19.3,Tarjeta,Aseo personal,1,Caja 3
+T157,2026-09-09,11:30,10.93,Tarjeta,Limpieza,1,Caja 2
+T207,2026-09-09,11:45,12.69,Plin,Aseo personal,8,Caja 3
+T074,2026-09-09,11:53,2.88,Yape,Abarrotes,35,Caja 2
+T014,2026-09-09,12:08,22.14,Yape,Aseo personal,4,Caja 2
+T075,2026-09-09,12:15,13.87,Efectivo,Abarrotes,5,Caja 1
+T025,2026-09-09,12:25,13.64,Tarjeta,Aseo personal,6,Caja 2
+T017,2026-09-09,14:24,39.82,Tarjeta,Abarrotes,8,Caja 1
+T132,2026-09-09,15:34,1162.87,Efectivo,Abarrotes,2,Caja 2
+T033,2026-09-09,16:06,50.4,Tarjeta,Abarrotes,1,Caja 1
+T006,2026-09-09,17:16,30.88,Yape,Limpieza,1,Caja 1
+T191,2026-09-09,19:27,12.26,Efectivo,Alimentos,3,Caja 3
+T042,2026-09-10,09:00,33.08,Tarjeta,Limpieza,8,Caja 1
+T115,2026-09-10,09:03,30.32,Yape,Limpieza,3,Caja 3
+T089,2026-09-10,09:44,127.81,Yape,Electrónica,5,Caja 1
+T102,2026-09-10,11:13,136.62,Efectivo,Electrónica,8,Caja 3
+T131,2026-09-10,12:46,30.15,Yape,Limpieza,5,Caja 3
+T210,2026-09-10,12:46,19.76,Efectivo,Aseo personal,3,Caja 3
+T218,2026-09-10,14:23,21.44,Plin,Aseo personal,4,Caja 2
+T174,2026-09-10,14:38,8.83,Tarjeta,Golosinas,5,Caja 2
+T202,2026-09-10,15:28,9.6,Yape,Bebidas,5,Caja 1
+T120,2026-09-10,15:58,35.95,Efectivo,Abarrotes,5,Caja 2
+T193,2026-09-10,15:58,26.4,Yape,Alimentos,2,Caja 2
+T037,2026-09-10,16:03,2.51,Efectivo,Alimentos,35,Caja 3
+T181,2026-09-10,16:23,55.15,Yape,Electrónica,2,Caja 1
+T117,2026-09-10,16:34,57.13,Tarjeta,Abarrotes,8,Caja 1
+T060,2026-09-10,17:32,83.91,Efectivo,Electrónica,2,Caja 1
+T022,2026-09-10,20:19,1346.95,Efectivo,Alimentos,1,Caja 3
+T173,2026-09-11,10:04,22.63,Efectivo,Alimentos,3,Caja 3
+T199,2026-09-11,11:11,16.83,Yape,Alimentos,3,Caja 1
+T114,2026-09-11,11:27,8.27,Tarjeta,Golosinas,2,Caja 1
+T063,2026-09-11,12:35,18.86,Efectivo,Limpieza,3,Caja 2
+T163,2026-09-11,13:06,57.53,Tarjeta,Abarrotes,6,Caja 2
+T069,2026-09-11,14:31,13.78,Efectivo,Bebidas,7,Caja 3
+T107,2026-09-11,14:31,39.13,Tarjeta,Alimentos,2,Caja 1
+T136,2026-09-11,15:00,29.36,Tarjeta,Alimentos,3,Caja 1
+T011,2026-09-11,15:24,15.08,Plin,Aseo personal,5,Caja 3
+T068,2026-09-11,15:39,13.53,Tarjeta,Alimentos,2,Caja 3
+T134,2026-09-11,15:45,22.5,Efectivo,Alimentos,7,Caja 3
+T081,2026-09-11,16:01,17.71,Tarjeta,Bebidas,7,Caja 1
+T182,2026-09-11,16:49,100.08,Tarjeta,Electrónica,1,Caja 3
+T118,2026-09-11,17:16,46.73,Efectivo,Abarrotes,1,Caja 3
+T201,2026-09-11,17:41,44.06,Yape,Abarrotes,6,Caja 2
+T212,2026-09-11,18:50,23.09,Yape,Limpieza,6,Caja 3
+T161,2026-09-11,19:46,5.61,Yape,Golosinas,3,Caja 1
+T150,2026-09-11,19:49,26.3,Tarjeta,Limpieza,3,Caja 3
+T090,2026-09-11,20:02,177.74,Tarjeta,Electrónica,6,Caja 2
+T003,2026-09-12,08:35,10.58,Yape,Bebidas,4,Caja 3
+T101,2026-09-12,09:46,14.79,Efectivo,Limpieza,4,Caja 3
+T140,2026-09-12,09:48,9.98,Tarjeta,Aseo personal,2,Caja 2
+T160,2026-09-12,10:24,16.31,Efectivo,Bebidas,8,Caja 3
+T148,2026-09-12,12:00,3.5,Plin,Electrónica,35,Caja 2
+T096,2026-09-12,12:21,8.32,Yape,Bebidas,5,Caja 2
+T088,2026-09-12,12:36,598.33,Efectivo,Alimentos,3,Caja 3
+T211,2026-09-12,12:41,16.75,Efectivo,Bebidas,7,Caja 1
+T007,2026-09-12,12:53,13.94,Tarjeta,Abarrotes,6,Caja 1
+T030,2026-09-12,13:27,33.75,Tarjeta,Alimentos,7,Caja 1
+T052,2026-09-12,13:49,13.0,Plin,Bebidas,7,Caja 1
+T179,2026-09-12,14:22,26.09,Yape,Limpieza,7,Caja 1
+T092,2026-09-12,15:45,25.16,Tarjeta,Limpieza,3,Caja 3
+T073,2026-09-12,16:27,140.7,Yape,Electrónica,8,Caja 2
+T184,2026-09-12,17:42,16.05,Efectivo,Bebidas,7,Caja 3
+T001,2026-09-12,19:17,10.67,Efectivo,Aseo personal,4,Caja 1
+T035,2026-09-13,08:24,17.43,Plin,Alimentos,5,Caja 2
+T215,2026-09-13,10:09,6.4,Efectivo,Bebidas,2,Caja 1
+T214,2026-09-13,12:11,8.49,Efectivo,Limpieza,4,Caja 2
+T130,2026-09-13,12:49,15.96,Efectivo,Bebidas,7,Caja 3
+T123,2026-09-13,13:16,27.01,Efectivo,Alimentos,6,Caja 2
+T208,2026-09-13,13:58,2.75,Efectivo,Golosinas,5,Caja 2
+T019,2026-09-13,15:00,19.74,Plin,Limpieza,5,Caja 1
+T113,2026-09-13,15:04,26.98,Plin,Limpieza,4,Caja 3
+T219,2026-09-13,15:14,144.8,Efectivo,Electrónica,4,Caja 2
+T044,2026-09-13,15:53,1053.98,Efectivo,Limpieza,1,Caja 3
+T138,2026-09-13,16:24,134.41,Tarjeta,Electrónica,6,Caja 2
+T024,2026-09-13,17:27,6.98,Plin,Bebidas,4,Caja 3
+T020,2026-09-13,18:19,11.04,Efectivo,Golosinas,4,Caja 1
+T200,2026-09-13,18:31,17.27,Yape,Bebidas,8,Caja 3
+T133,2026-09-13,19:15,31.48,Efectivo,Limpieza,7,Caja 2
+T216,2026-09-13,19:56,9.48,Tarjeta,Golosinas,1,Caja 3
+T119,2026-09-13,20:43,11.46,Tarjeta,Golosinas,5,Caja 1
+T217,2026-09-13,23:10,217.54,Yape,Bebidas,3,Caja 1
+T135,2026-09-14,08:08,10.43,Yape,Bebidas,6,Caja 2
+T064,2026-09-14,10:39,31.69,Tarjeta,Aseo personal,5,Caja 1
+T137,2026-09-14,12:21,27.49,Tarjeta,Alimentos,7,Caja 2
+T083,2026-09-14,13:21,13.71,Efectivo,Limpieza,7,Caja 2
+T080,2026-09-14,13:42,11.45,Yape,Abarrotes,7,Caja 2
+T032,2026-09-14,14:11,5.93,Tarjeta,Golosinas,5,Caja 1
+T056,2026-09-14,15:22,5.99,Yape,Bebidas,5,Caja 1
+T071,2026-09-14,16:29,174.12,Tarjeta,Electrónica,1,Caja 1
+T047,2026-09-14,16:31,35.15,Plin,Aseo personal,5,Caja 1
+T195,2026-09-14,17:29,15.02,Efectivo,Bebidas,6,Caja 1
+T192,2026-09-14,18:51,10.5,Efectivo,Bebidas,6,Caja 3
+T156,2026-09-14,19:43,28.43,Tarjeta,Abarrotes,5,Caja 3
+T008,2026-09-14,20:18,33.82,Yape,Alimentos,2,Caja 1
+T198,2026-09-14,20:22,1045.44,Efectivo,Golosinas,1,Caja 1
+T166,2026-09-14,20:35,4.03,Tarjeta,Bebidas,4,Caja 1
+T054,2026-09-14,20:59,37.51,Yape,Aseo personal,7,Caja 3
+T093,2026-09-14,23:58,180.72,Tarjeta,Aseo personal,8,Caja 2
