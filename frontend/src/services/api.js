@@ -1,0 +1,69 @@
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+
+export function getApiBase() {
+  return API_BASE
+}
+
+async function readError(response) {
+  try {
+    const payload = await response.json()
+    if (typeof payload.detail === 'string') return payload.detail
+    if (Array.isArray(payload.detail)) {
+      return payload.detail.map((item) => item.msg || item).join(' ')
+    }
+    return payload.message || 'Error en el servidor'
+  } catch {
+    return 'Error en el servidor'
+  }
+}
+
+export async function fetchHealth() {
+  const response = await fetch(`${API_BASE}/health`)
+  if (!response.ok) {
+    throw new Error('No se pudo consultar el estado del backend')
+  }
+  return response.json()
+}
+
+export async function uploadTransactionsCsv(file, contamination = 0.05) {
+  const body = new FormData()
+  body.append('file', file)
+  body.append('contamination', String(contamination))
+
+  const response = await fetch(`${API_BASE}/api/analysis/upload`, {
+    method: 'POST',
+    body,
+  })
+
+  if (!response.ok) {
+    throw new Error(await readError(response))
+  }
+
+  return response.json()
+}
+
+export async function fetchLatestAnalysis() {
+  const response = await fetch(`${API_BASE}/api/analysis/latest`)
+  if (response.status === 404) {
+    return null
+  }
+  if (!response.ok) {
+    throw new Error(await readError(response))
+  }
+  return response.json()
+}
+
+export async function updateTransactionReview(transactionId, reviewStatus) {
+  const response = await fetch(
+    `${API_BASE}/api/analysis/transactions/${encodeURIComponent(transactionId)}/review`,
+    {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reviewStatus }),
+    },
+  )
+  if (!response.ok) {
+    throw new Error(await readError(response))
+  }
+  return response.json()
+}
