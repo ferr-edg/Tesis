@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { useAnalysis } from '../../context/AnalysisContext.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { ADMIN_ONLY_PATHS } from '../../data/demoUsers.js'
 
@@ -8,11 +9,13 @@ const ITEMS = [
   { to: '/anomalias', label: 'Anomalías', icon: AlertIcon },
   { to: '/cargar-datos', label: 'Cargar datos', icon: UploadIcon },
   { to: '/reportes', label: 'Reportes', icon: ChartIcon },
+  { to: '/solicitudes', label: 'Solicitudes', icon: BellIcon },
   { to: '/configuracion', label: 'Configuración', icon: GearIcon },
 ]
 
 function Sidebar({ open, onNavigate }) {
   const { isAdmin } = useAuth()
+  const { pendingAlertsCount } = useAnalysis()
   const items = ITEMS.filter((item) => isAdmin || !ADMIN_ONLY_PATHS.includes(item.to))
 
   return (
@@ -35,7 +38,10 @@ function Sidebar({ open, onNavigate }) {
               onClick={onNavigate}
             >
               <Icon />
-              {item.label}
+              <span>{item.label}</span>
+              {item.to === '/solicitudes' && isAdmin && pendingAlertsCount > 0 ? (
+                <span className="nav-badge">{pendingAlertsCount}</span>
+              ) : null}
             </NavLink>
           )
         })}
@@ -81,6 +87,14 @@ function ChartIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
       <path d="M4 19h16M7 16V9M12 16V5M17 16v-4" />
+    </svg>
+  )
+}
+
+function BellIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5m6 0a3 3 0 1 1-6 0" />
     </svg>
   )
 }

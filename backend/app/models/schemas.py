@@ -1,3 +1,5 @@
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -51,3 +53,36 @@ class UserOut(BaseModel):
     roleLabel: str
     initials: str
     source: str = "supabase"
+
+
+class ChangeRequestCreate(BaseModel):
+    transactionId: str
+    requestedBy: str | None = None
+    requestedByName: str
+    reason: str
+    proposedChanges: dict[str, Any] = Field(default_factory=dict)
+
+
+class ChangeRequestResolve(BaseModel):
+    decision: str
+    reviewedBy: str | None = None
+    reviewedByName: str | None = None
+    reviewerRole: str = "administrador"
+    adminComment: str | None = None
+
+
+class ChangeRequestOut(BaseModel):
+    id: str
+    analysisRunId: str | None = None
+    transactionId: str
+    requestedBy: str | None = None
+    requestedByName: str
+    reason: str
+    currentData: dict[str, Any] = Field(default_factory=dict)
+    proposedChanges: dict[str, Any] = Field(default_factory=dict)
+    status: str = "Pendiente"
+    reviewedBy: str | None = None
+    reviewedByName: str | None = None
+    adminComment: str | None = None
+    createdAt: str
+    reviewedAt: str | None = None

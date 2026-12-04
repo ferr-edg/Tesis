@@ -86,3 +86,39 @@ export async function updateTransactionReview(transactionId, reviewStatus, revie
   }
   return response.json()
 }
+
+export async function fetchChangeRequests(status = null) {
+  const query = status ? `?status=${encodeURIComponent(status)}` : ''
+  const response = await fetch(`${API_BASE}/api/change-requests${query}`)
+  if (!response.ok) {
+    throw new Error(await readError(response))
+  }
+  return response.json()
+}
+
+export async function createChangeRequest(payload) {
+  const response = await fetch(`${API_BASE}/api/change-requests`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  if (!response.ok) {
+    throw new Error(await readError(response))
+  }
+  return response.json()
+}
+
+export async function resolveChangeRequest(requestId, payload) {
+  const response = await fetch(
+    `${API_BASE}/api/change-requests/${encodeURIComponent(requestId)}/resolve`,
+    {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    },
+  )
+  if (!response.ok) {
+    throw new Error(await readError(response))
+  }
+  return response.json()
+}

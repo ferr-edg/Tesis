@@ -416,8 +416,149 @@ table.data-table {
   padding: 0.42rem 0.75rem;
 }
 
+.nav-badge {
+  margin-left: auto;
+  background: var(--color-alert);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 750;
+  border-radius: 999px;
+  padding: 0.1rem 0.48rem;
+  min-width: 1.35rem;
+  text-align: center;
+}
+
+.alert-pill {
+  background: var(--color-alert-bg);
+  color: var(--color-alert);
+  border: 1px solid #f4c89b;
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-weight: 750;
+  font-size: 0.76rem;
+  text-decoration: none;
+}
+
+.alert-pill:hover {
+  filter: brightness(0.97);
+}
+
+.alert-notice {
+  background: var(--color-alert-bg);
+  border-color: #f4c89b;
+  color: #7c2d12;
+}
+
+.alert-notice a {
+  color: inherit;
+  font-weight: 700;
+  margin-left: 0.4rem;
+}
+
+.request-modal {
+  width: min(640px, 100%);
+}
+
+.request-modal-body {
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.request-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.field textarea {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.62rem 0.78rem;
+  background: #fff;
+  color: var(--color-text);
+  font: inherit;
+  resize: vertical;
+}
+
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(31, 122, 114, 0.16);
+}
+
+.request-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.request-card {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.request-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.request-reason {
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.diff-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.6rem;
+}
+
+.diff-item {
+  background: #f8fafc;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+}
+
+.diff-item span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.diff-item del {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.diff-item strong {
+  color: var(--color-accent-strong);
+  font-size: 0.9rem;
+}
+
+.request-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.request-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
 @media (max-width: 640px) {
-  .login-roles {
+  .login-roles,
+  .request-form-grid {
     grid-template-columns: 1fr;
   }
 }

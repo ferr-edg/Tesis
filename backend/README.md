@@ -34,6 +34,9 @@ uvicorn app.main:app --reload --port 8000
 - `GET /api/analysis/metrics`
 - `GET /api/analysis/export`
 - `PATCH /api/analysis/transactions/{id}/review`
+- `GET /api/change-requests`
+- `POST /api/change-requests`
+- `PATCH /api/change-requests/{id}/resolve`
 
 ## Despliegue en Render
 

@@ -55,14 +55,33 @@ alter table public.analysis_runs
 alter table public.transactions
   add column if not exists reviewed_by uuid references public.app_users (id) on delete set null;
 
+create table if not exists public.change_requests (
+  id uuid primary key default gen_random_uuid(),
+  analysis_run_id uuid references public.analysis_runs (id) on delete cascade,
+  transaction_id text not null,
+  requested_by uuid references public.app_users (id) on delete set null,
+  requested_by_name text not null,
+  reason text not null,
+  current_data jsonb not null default '{}'::jsonb,
+  proposed_changes jsonb not null default '{}'::jsonb,
+  status text not null default 'Pendiente' check (status in ('Pendiente', 'Aprobada', 'Rechazada')),
+  reviewed_by uuid references public.app_users (id) on delete set null,
+  reviewed_by_name text,
+  admin_comment text,
+  created_at timestamptz not null default now(),
+  reviewed_at timestamptz
+);
+
 create index if not exists app_users_username_idx on public.app_users (username);
 create index if not exists transactions_run_idx on public.transactions (analysis_run_id);
 create index if not exists transactions_result_idx on public.transactions (result);
 create index if not exists analysis_runs_created_idx on public.analysis_runs (created_at desc);
+create index if not exists change_requests_status_idx on public.change_requests (status, created_at desc);
 
 alter table public.app_users enable row level security;
 alter table public.analysis_runs enable row level security;
 alter table public.transactions enable row level security;
+alter table public.change_requests enable row level security;
 
 -- Sin políticas públicas: React no habla con Supabase.
 -- FastAPI usa la service_role key, que omite RLS.

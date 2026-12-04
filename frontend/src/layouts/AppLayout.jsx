@@ -10,6 +10,7 @@ const TITLES = {
   '/anomalias': 'Anomalías',
   '/cargar-datos': 'Cargar datos',
   '/reportes': 'Reportes',
+  '/solicitudes': 'Solicitudes de cambio',
   '/configuracion': 'Configuración',
 }
 

@@ -1,7 +1,7 @@
 import { formatDate, formatMoney, formatScore } from '../../utils/formatters.js'
 import ResultBadge, { StatusBadge } from '../common/ResultBadge.jsx'
 
-function TransactionDetailModal({ transaction, onClose, onToggleReview }) {
+function TransactionDetailModal({ transaction, onClose, onToggleReview, onRequestChange }) {
   if (!transaction) return null
 
   return (
@@ -74,6 +74,15 @@ function TransactionDetailModal({ transaction, onClose, onToggleReview }) {
           <button type="button" className="btn btn-ghost" onClick={onClose}>
             Volver
           </button>
+          {onRequestChange ? (
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => onRequestChange(transaction)}
+            >
+              Solicitar cambio
+            </button>
+          ) : null}
           <button type="button" className="btn btn-primary" onClick={() => onToggleReview(transaction.id)}>
             {transaction.reviewStatus === 'Pendiente' ? 'Marcar como revisada' : 'Marcar como pendiente'}
           </button>

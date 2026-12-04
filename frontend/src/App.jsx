@@ -9,6 +9,7 @@ import TransaccionesPage from './pages/TransaccionesPage.jsx'
 import AnomaliasPage from './pages/AnomaliasPage.jsx'
 import CargarDatosPage from './pages/CargarDatosPage.jsx'
 import ReportesPage from './pages/ReportesPage.jsx'
+import SolicitudesPage from './pages/SolicitudesPage.jsx'
 import ConfiguracionPage from './pages/ConfiguracionPage.jsx'
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
               <Route path="/anomalias" element={<AnomaliasPage />} />
               <Route path="/cargar-datos" element={<CargarDatosPage />} />
               <Route path="/reportes" element={<ReportesPage />} />
+              <Route path="/solicitudes" element={<SolicitudesPage />} />
               <Route path="/configuracion" element={<ConfiguracionPage />} />
             </Route>
           </Route>
