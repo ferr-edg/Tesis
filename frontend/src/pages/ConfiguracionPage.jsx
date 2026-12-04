@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DATA_NOTICE } from '../data/simulatedTransactions.js'
 import { useAnalysis } from '../context/AnalysisContext.jsx'
-import { fetchHealth } from '../services/api.js'
+import { fetchHealth, getApiBase } from '../services/api.js'
 
 function ConfiguracionPage() {
   const { source, meta } = useAnalysis()
@@ -10,13 +10,14 @@ function ConfiguracionPage() {
   const [supabaseStatus, setSupabaseStatus] = useState('Comprobando...')
 
   useEffect(() => {
+    const apiBase = getApiBase()
     fetchHealth()
       .then((data) => {
-        setBackendStatus('Conectado (http://localhost:8000)')
+        setBackendStatus(`Conectado (${apiBase})`)
         setSupabaseStatus(data.supabase?.message || 'Sin información')
       })
       .catch(() => {
-        setBackendStatus('No disponible. Inicia FastAPI en el puerto 8000.')
+        setBackendStatus(`No disponible (${apiBase}).`)
         setSupabaseStatus('No se pudo consultar el backend')
       })
   }, [])

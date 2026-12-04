@@ -4,7 +4,7 @@ import ResultBadge from '../components/common/ResultBadge.jsx'
 import { DATA_NOTICE } from '../data/simulatedTransactions.js'
 import { useAnalysis } from '../context/AnalysisContext.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
-import { uploadTransactionsCsv } from '../services/api.js'
+import { getApiBase, uploadTransactionsCsv } from '../services/api.js'
 import { formatDate, formatMoney, formatScore } from '../utils/formatters.js'
 
 function parseCsv(text) {
@@ -91,7 +91,7 @@ function CargarDatosPage() {
       )
     } catch (exc) {
       setError(exc.message || 'No se pudo completar el análisis.')
-      setStatus('Error al analizar. ¿Está en ejecución el backend en el puerto 8000?')
+      setStatus(`Error al analizar. No se pudo conectar con el backend (${getApiBase()}).`)
     } finally {
       setLoading(false)
     }
