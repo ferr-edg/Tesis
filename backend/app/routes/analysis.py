@@ -4,6 +4,7 @@ import csv
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse
 
+from app.core.settings import settings
 from app.ml.isolation_forest import NOTICE, detect_anomalies
 from app.models.schemas import AnalysisResponse, ReviewUpdate, TransactionOut
 from app.services.analysis_store import get_latest, save_analysis
@@ -99,14 +100,17 @@ async def upload_and_analyze(
 
 
 def _current_analysis() -> AnalysisResponse | None:
-    stored = None
-    try:
-        stored = load_latest_from_supabase()
-    except Exception:
-        stored = None
-    if stored is not None:
-        save_analysis(stored.model_dump())
-        return stored
+    if settings.supabase_enabled:
+        try:
+            stored = load_latest_from_supabase()
+        except Exception:
+            stored = None
+        if stored is not None:
+            save_analysis(stored.model_dump())
+            return stored
+        # Si Supabase está habilitado y no hay registros, no devolver caché vieja de memoria.
+        save_analysis(None)
+        return None
 
     memory = get_latest()
     if memory is None:

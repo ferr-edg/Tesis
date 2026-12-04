@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import DataTable from '../components/common/DataTable.jsx'
 import ResultBadge from '../components/common/ResultBadge.jsx'
 import { DATA_NOTICE, PAYMENT_METHODS, RESULT_OPTIONS } from '../data/simulatedTransactions.js'
-import { useTransactions } from '../hooks/useTransactions.js'
+import { useAnalysis } from '../context/AnalysisContext.jsx'
 import { formatDate, formatMoney, formatScore } from '../utils/formatters.js'
 
 const columns = [
@@ -19,7 +19,7 @@ const columns = [
 ]
 
 function TransaccionesPage() {
-  const { rows } = useTransactions()
+  const { rows, source, meta } = useAnalysis()
   const [query, setQuery] = useState('')
   const [result, setResult] = useState('todos')
   const [method, setMethod] = useState('todos')
@@ -42,9 +42,9 @@ function TransaccionesPage() {
     <section className="page">
       <div className="page-header">
         <h1>Transacciones</h1>
-        <p>Consulta del histórico simulado de pagos presenciales.</p>
+        <p>Consulta de transacciones analizadas de pagos presenciales.</p>
       </div>
-      <div className="notice">{DATA_NOTICE}</div>
+      <div className="notice">{source === 'model' ? meta?.notice : DATA_NOTICE}</div>
       <div className="card card-body">
         <div className="filters">
           <label className="field">

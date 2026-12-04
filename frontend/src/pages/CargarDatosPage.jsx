@@ -38,7 +38,7 @@ const resultColumns = [
 function CargarDatosPage() {
   const inputRef = useRef(null)
   const { user } = useAuth()
-  const { applyAnalysis, restoreSimulated, source, meta } = useAnalysis()
+  const { applyAnalysis, meta } = useAnalysis()
   const [dragging, setDragging] = useState(false)
   const [file, setFile] = useState(null)
   const [fileName, setFileName] = useState('')
@@ -160,14 +160,6 @@ function CargarDatosPage() {
               {loading ? 'Analizando…' : 'Analizar con Isolation Forest'}
             </button>
           </div>
-          {source === 'model' ? (
-            <div className="field" style={{ flex: '0 0 auto' }}>
-              <span>&nbsp;</span>
-              <button type="button" className="btn btn-ghost" onClick={restoreSimulated}>
-                Volver a datos de demostración
-              </button>
-            </div>
-          ) : null}
         </div>
         <div className="config-list" style={{ marginTop: '1rem' }}>
           <div className="config-row">

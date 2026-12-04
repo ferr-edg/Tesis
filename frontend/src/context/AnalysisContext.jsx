@@ -1,8 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import { simulatedTransactions } from '../data/simulatedTransactions.js'
 import { useAuth } from './AuthContext.jsx'
 import { fetchLatestAnalysis, updateTransactionReview } from '../services/api.js'
-import { buildChartsFromRows, buildDemoCharts, summarizeRows } from '../utils/charts.js'
+import { buildChartsFromRows, summarizeRows } from '../utils/charts.js'
 
 const AnalysisContext = createContext(null)
 
@@ -23,15 +22,12 @@ function metaFromPayload(payload) {
 
 export function AnalysisProvider({ children }) {
   const { user } = useAuth()
-  const [rows, setRows] = useState(simulatedTransactions)
-  const [source, setSource] = useState('simulated')
+  const [rows, setRows] = useState([])
+  const [source, setSource] = useState('empty')
   const [meta, setMeta] = useState(null)
 
   const summary = useMemo(() => summarizeRows(rows), [rows])
-  const charts = useMemo(
-    () => (source === 'model' ? buildChartsFromRows(rows) : buildDemoCharts()),
-    [rows, source],
-  )
+  const charts = useMemo(() => buildChartsFromRows(rows), [rows])
 
   function applyAnalysis(payload) {
     setRows(payload.transactions)
@@ -39,26 +35,34 @@ export function AnalysisProvider({ children }) {
     setMeta(metaFromPayload(payload))
   }
 
+  function clearAnalysis() {
+    setRows([])
+    setSource('empty')
+    setMeta(null)
+  }
+
   function updateReviewStatus(id, reviewStatus) {
     setRows((current) => current.map((row) => (row.id === id ? { ...row, reviewStatus } : row)))
     updateTransactionReview(id, reviewStatus, user?.id).catch(() => {})
   }
 
-  function restoreSimulated() {
-    setRows(simulatedTransactions)
-    setSource('simulated')
-    setMeta(null)
-  }
-
   useEffect(() => {
+    if (!user) return
+    let active = true
     fetchLatestAnalysis()
       .then((payload) => {
+        if (!active) return
         if (payload?.transactions?.length) {
           applyAnalysis(payload)
+        } else {
+          clearAnalysis()
         }
       })
       .catch(() => {})
-  }, [])
+    return () => {
+      active = false
+    }
+  }, [user])
 
   return (
     <AnalysisContext.Provider
@@ -70,7 +74,7 @@ export function AnalysisProvider({ children }) {
         charts,
         applyAnalysis,
         updateReviewStatus,
-        restoreSimulated,
+        clearAnalysis,
       }}
     >
       {children}

@@ -4,7 +4,7 @@ import TransactionsByDayChart from '../components/charts/TransactionsByDayChart.
 import ResultComparisonChart from '../components/charts/ResultComparisonChart.jsx'
 import PaymentMethodChart from '../components/charts/PaymentMethodChart.jsx'
 import ScoreHistogramChart from '../components/charts/ScoreHistogramChart.jsx'
-import { DATA_NOTICE, PAYMENT_METHODS, REPORT_PERIOD } from '../data/simulatedTransactions.js'
+import { DATA_NOTICE, PAYMENT_METHODS } from '../data/simulatedTransactions.js'
 import { useAnalysis } from '../context/AnalysisContext.jsx'
 import { formatNumber, formatPercent } from '../utils/formatters.js'
 import { summarizeRows } from '../utils/charts.js'
@@ -12,8 +12,8 @@ import { downloadRowsCsv, reviewStats, scoreHistogram } from '../utils/export.js
 
 function ReportesPage() {
   const { rows, source, meta, charts } = useAnalysis()
-  const [start, setStart] = useState(REPORT_PERIOD.start)
-  const [end, setEnd] = useState(REPORT_PERIOD.end)
+  const [start, setStart] = useState('')
+  const [end, setEnd] = useState('')
   const [method, setMethod] = useState('todos')
 
   useEffect(() => {
@@ -27,7 +27,7 @@ function ReportesPage() {
 
   const sample = useMemo(() => {
     return rows.filter((row) => {
-      const inRange = row.date >= start && row.date <= end
+      const inRange = (!start || row.date >= start) && (!end || row.date <= end)
       const matchesMethod = method === 'todos' || row.paymentMethod === method
       return inRange && matchesMethod
     })
@@ -45,7 +45,7 @@ function ReportesPage() {
         <p>
           {source === 'model'
             ? `Resumen del archivo analizado (${meta?.fileName}). ${meta?.persisted ? 'Guardado en Supabase.' : 'Aún no persistido.'}`
-            : 'Resumen del período. Los totales del encabezado son indicadores de demostración hasta cargar un CSV.'}
+            : 'Resumen del período. Carga un CSV en Cargar datos para generar indicadores y gráficos.'}
         </p>
       </div>
       <div className="notice">{source === 'model' ? meta?.notice : DATA_NOTICE}</div>
@@ -98,16 +98,16 @@ function ReportesPage() {
         <StatCard label="Anomalías ya revisadas" value={formatNumber(reviews.reviewed)} />
         <StatCard
           label="Persistencia"
-          value={source === 'model' && meta?.persisted ? 'Supabase' : 'Local / demo'}
+          value={source === 'model' && meta?.persisted ? 'Supabase' : 'Sin datos'}
         />
         <StatCard label="Modelo" value="Isolation Forest" />
       </div>
       <div className="card card-body">
         <div className="card-title">Muestra filtrada</div>
         <p className="muted">
-          Período {start} a {end}. Registros: {filtered.total}. Normales: {filtered.normal}.
-          Potencialmente anómalas: {filtered.anomalous} ({formatPercent(filtered.anomalyRate)}).
-          Estas cifras describen el lote; no afirman fraude.
+          {start && end ? `Período ${start} a ${end}. ` : ''}Registros: {filtered.total}. Normales:{' '}
+          {filtered.normal}. Potencialmente anómalas: {filtered.anomalous} (
+          {formatPercent(filtered.anomalyRate)}). Estas cifras describen el lote; no afirman fraude.
         </p>
       </div>
       <div className="grid-charts-3">

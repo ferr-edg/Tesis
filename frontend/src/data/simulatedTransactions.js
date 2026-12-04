@@ -4,7 +4,7 @@
  */
 
 export const DATA_NOTICE =
-  'Los indicadores y registros mostrados son datos simulados para el prototipo. No corresponden a una empresa real ni a pagos procesados.'
+  'Aún no hay transacciones cargadas. El administrador puede subir un archivo CSV en Cargar datos para analizarlo con Isolation Forest.'
 
 export const DASHBOARD_STATS = {
   total: 5240,

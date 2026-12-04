@@ -28,7 +28,7 @@ function ConfiguracionPage() {
         <h1>Configuración</h1>
         <p>Parámetros del prototipo. Isolation Forest se ejecuta en FastAPI al cargar un CSV.</p>
       </div>
-      <div className="notice">{DATA_NOTICE}</div>
+      <div className="notice">{source === 'model' ? meta?.notice : DATA_NOTICE}</div>
       <div className="grid-charts">
         <article className="card card-body">
           <div className="card-title">Información del sistema</div>
@@ -98,7 +98,7 @@ function ConfiguracionPage() {
         <div className="config-list">
           <div className="config-row">
             <span>Frontend</span>
-            <strong>{source === 'model' ? 'Mostrando resultado del modelo' : 'Datos simulados de demostración'}</strong>
+            <strong>{source === 'model' ? 'Mostrando resultado del modelo' : 'Sin datos cargados (esperando CSV)'}</strong>
           </div>
           <div className="config-row">
             <span>Backend FastAPI</span>

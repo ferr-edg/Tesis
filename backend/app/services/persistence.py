@@ -109,6 +109,8 @@ def load_latest_from_supabase() -> AnalysisResponse | None:
         .execute()
     )
     transactions = [_row_to_transaction(row) for row in (rows.data or [])]
+    if not transactions:
+        return None
 
     from app.ml.isolation_forest import NOTICE
 
