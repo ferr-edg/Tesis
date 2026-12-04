@@ -38,5 +38,11 @@ class Settings:
             and url.startswith("https://")
         )
 
+    @property
+    def cors_origins(self) -> list[str]:
+        defaults = ["http://localhost:5173", "http://127.0.0.1:5173"]
+        extra = [item.strip() for item in _env("CORS_ORIGINS").split(",") if item.strip()]
+        return defaults + [origin for origin in extra if origin not in defaults]
+
 
 settings = Settings()

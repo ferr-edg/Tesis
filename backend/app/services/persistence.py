@@ -1,9 +1,20 @@
 from __future__ import annotations
 
+from uuid import UUID
+
 from app.models.schemas import AnalysisResponse, TransactionOut
 from app.services.supabase_client import get_supabase
 
 CHUNK = 200
+
+
+def _valid_uuid(value: str | None) -> str | None:
+    if not value:
+        return None
+    try:
+        return str(UUID(str(value).strip()))
+    except ValueError:
+        return None
 
 
 def _row_to_transaction(row: dict) -> TransactionOut:
@@ -25,27 +36,29 @@ def _row_to_transaction(row: dict) -> TransactionOut:
     )
 
 
-def save_analysis_to_supabase(payload: AnalysisResponse) -> str | None:
+def save_analysis_to_supabase(
+    payload: AnalysisResponse,
+    uploaded_by: str | None = None,
+) -> str | None:
     client = get_supabase()
     if client is None:
         return None
 
-    run = (
-        client.table("analysis_runs")
-        .insert(
-            {
-                "file_name": payload.fileName,
-                "contamination": payload.contamination,
-                "model": payload.model,
-                "total": payload.total,
-                "normal": payload.normal,
-                "anomalous": payload.anomalous,
-                "anomaly_rate": payload.anomalyRate,
-                "features_used": payload.featuresUsed,
-            }
-        )
-        .execute()
-    )
+    run_record = {
+        "file_name": payload.fileName,
+        "contamination": payload.contamination,
+        "model": payload.model,
+        "total": payload.total,
+        "normal": payload.normal,
+        "anomalous": payload.anomalous,
+        "anomaly_rate": payload.anomalyRate,
+        "features_used": payload.featuresUsed,
+    }
+    user_uuid = _valid_uuid(uploaded_by)
+    if user_uuid is not None:
+        run_record["uploaded_by"] = user_uuid
+
+    run = client.table("analysis_runs").insert(run_record).execute()
     run_id = run.data[0]["id"]
 
     records = [
@@ -114,7 +127,11 @@ def load_latest_from_supabase() -> AnalysisResponse | None:
     )
 
 
-def update_review_status(transaction_id: str, review_status: str) -> bool:
+def update_review_status(
+    transaction_id: str,
+    review_status: str,
+    reviewed_by: str | None = None,
+) -> bool:
     if review_status not in {"Pendiente", "Revisada"}:
         raise ValueError("El estado de revisión debe ser Pendiente o Revisada.")
 
@@ -132,7 +149,12 @@ def update_review_status(transaction_id: str, review_status: str) -> bool:
     if not latest.data:
         return False
 
-    client.table("transactions").update({"review_status": review_status}).eq(
+    update_fields: dict[str, str] = {"review_status": review_status}
+    user_uuid = _valid_uuid(reviewed_by)
+    if user_uuid is not None:
+        update_fields["reviewed_by"] = user_uuid
+
+    client.table("transactions").update(update_fields).eq(
         "analysis_run_id", latest.data[0]["id"]
     ).eq("transaction_id", transaction_id).execute()
     return True

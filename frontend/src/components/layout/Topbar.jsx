@@ -1,4 +1,8 @@
+import { useAuth } from '../../context/AuthContext.jsx'
+
 function Topbar({ title, onMenu }) {
+  const { user, logout } = useAuth()
+
   return (
     <header className="topbar">
       <div style={{ display: 'flex', alignItems: 'center' }}>
@@ -11,11 +15,14 @@ function Topbar({ title, onMenu }) {
         </div>
       </div>
       <div className="topbar-meta">
-        <span className="status-pill hide-sm">Prototipo interno</span>
+        <span className="status-pill hide-sm">{user?.roleLabel || 'Prototipo'}</span>
         <div className="user-chip">
-          <span className="user-avatar">ET</span>
-          <span>Encargado de tienda</span>
+          <span className="user-avatar">{user?.initials || 'AD'}</span>
+          <span>{user?.name || 'Usuario'}</span>
         </div>
+        <button type="button" className="btn btn-ghost logout-btn" onClick={logout}>
+          Cerrar sesión
+        </button>
       </div>
     </header>
   )

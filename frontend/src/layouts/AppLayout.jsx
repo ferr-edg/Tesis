@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from '../components/layout/Sidebar.jsx'
 import Topbar from '../components/layout/Topbar.jsx'
+import WelcomeModal from '../components/layout/WelcomeModal.jsx'
 
 const TITLES = {
   '/': 'Dashboard',
@@ -34,6 +35,7 @@ function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <WelcomeModal />
     </div>
   )
 }

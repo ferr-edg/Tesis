@@ -25,10 +25,25 @@ export async function fetchHealth() {
   return response.json()
 }
 
-export async function uploadTransactionsCsv(file, contamination = 0.05) {
+export async function loginUser(username, password) {
+  const response = await fetch(`${API_BASE}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password }),
+  })
+  if (!response.ok) {
+    throw new Error(await readError(response))
+  }
+  return response.json()
+}
+
+export async function uploadTransactionsCsv(file, contamination = 0.05, uploadedBy = null) {
   const body = new FormData()
   body.append('file', file)
   body.append('contamination', String(contamination))
+  if (uploadedBy) {
+    body.append('uploaded_by', uploadedBy)
+  }
 
   const response = await fetch(`${API_BASE}/api/analysis/upload`, {
     method: 'POST',
@@ -53,13 +68,17 @@ export async function fetchLatestAnalysis() {
   return response.json()
 }
 
-export async function updateTransactionReview(transactionId, reviewStatus) {
+export async function updateTransactionReview(transactionId, reviewStatus, reviewedBy = null) {
+  const payload = { reviewStatus }
+  if (reviewedBy) {
+    payload.reviewedBy = reviewedBy
+  }
   const response = await fetch(
     `${API_BASE}/api/analysis/transactions/${encodeURIComponent(transactionId)}/review`,
     {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ reviewStatus }),
+      body: JSON.stringify(payload),
     },
   )
   if (!response.ok) {

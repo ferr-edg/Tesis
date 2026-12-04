@@ -4,6 +4,18 @@
 
 create extension if not exists "pgcrypto";
 
+create table if not exists public.app_users (
+  id uuid primary key default gen_random_uuid(),
+  username text not null unique,
+  password_hash text not null,
+  name text not null,
+  role text not null check (role in ('administrador', 'trabajador')),
+  role_label text not null,
+  initials text not null,
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
 create table if not exists public.analysis_runs (
   id uuid primary key default gen_random_uuid(),
   file_name text not null,
@@ -14,6 +26,7 @@ create table if not exists public.analysis_runs (
   anomalous integer not null default 0,
   anomaly_rate double precision not null default 0,
   features_used jsonb not null default '[]'::jsonb,
+  uploaded_by uuid references public.app_users (id) on delete set null,
   created_at timestamptz not null default now()
 );
 
@@ -31,15 +44,53 @@ create table if not exists public.transactions (
   anomaly_score numeric(8, 4) not null,
   result text not null check (result in ('Normal', 'Potencialmente anómala')),
   review_status text not null default 'Pendiente' check (review_status in ('Pendiente', 'Revisada')),
+  reviewed_by uuid references public.app_users (id) on delete set null,
   created_at timestamptz not null default now()
 );
 
+-- Para bases ya creadas antes de agregar app_users:
+alter table public.analysis_runs
+  add column if not exists uploaded_by uuid references public.app_users (id) on delete set null;
+
+alter table public.transactions
+  add column if not exists reviewed_by uuid references public.app_users (id) on delete set null;
+
+create index if not exists app_users_username_idx on public.app_users (username);
 create index if not exists transactions_run_idx on public.transactions (analysis_run_id);
 create index if not exists transactions_result_idx on public.transactions (result);
 create index if not exists analysis_runs_created_idx on public.analysis_runs (created_at desc);
 
+alter table public.app_users enable row level security;
 alter table public.analysis_runs enable row level security;
 alter table public.transactions enable row level security;
 
 -- Sin políticas públicas: React no habla con Supabase.
 -- FastAPI usa la service_role key, que omite RLS.
+
+create or replace function public.authenticate_app_user(p_username text, p_password text)
+returns table (
+  id uuid,
+  username text,
+  name text,
+  role text,
+  role_label text,
+  initials text
+)
+language sql
+security definer
+set search_path = public, extensions
+as $$
+  select u.id, u.username, u.name, u.role, u.role_label, u.initials
+  from public.app_users u
+  where lower(u.username) = lower(trim(p_username))
+    and u.active = true
+    and u.password_hash = crypt(p_password, u.password_hash)
+  limit 1;
+$$;
+
+-- Usuarios iniciales del prototipo (administrador y trabajador)
+insert into public.app_users (username, password_hash, name, role, role_label, initials)
+values
+  ('admin', crypt('admin123', gen_salt('bf')), 'Administrador', 'administrador', 'Administrador', 'AD'),
+  ('trabajador', crypt('tienda123', gen_salt('bf')), 'Trabajador', 'trabajador', 'Trabajador', 'TR')
+on conflict (username) do nothing;

@@ -20,7 +20,13 @@ router = APIRouter(prefix="/api/analysis", tags=["analysis"])
 MAX_BYTES = 5 * 1024 * 1024
 
 
-def _to_response(df, file_name: str, contamination: float, features: list[str]) -> AnalysisResponse:
+def _to_response(
+    df,
+    file_name: str,
+    contamination: float,
+    features: list[str],
+    uploaded_by: str | None = None,
+) -> AnalysisResponse:
     records = []
     for row in df.to_dict(orient="records"):
         records.append(
@@ -58,7 +64,7 @@ def _to_response(df, file_name: str, contamination: float, features: list[str]) 
     )
 
     try:
-        run_id = save_analysis_to_supabase(payload)
+        run_id = save_analysis_to_supabase(payload, uploaded_by=uploaded_by)
         payload.persisted = run_id is not None
     except Exception as exc:
         payload.persisted = False
@@ -72,6 +78,7 @@ def _to_response(df, file_name: str, contamination: float, features: list[str]) 
 async def upload_and_analyze(
     file: UploadFile = File(...),
     contamination: float = Form(0.05),
+    uploaded_by: str | None = Form(None),
 ):
     if not file.filename or not file.filename.lower().endswith(".csv"):
         raise HTTPException(status_code=400, detail="Solo se aceptan archivos CSV.")
@@ -88,7 +95,7 @@ async def upload_and_analyze(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-    return _to_response(analyzed, file.filename, contamination, features)
+    return _to_response(analyzed, file.filename, contamination, features, uploaded_by=uploaded_by)
 
 
 def _current_analysis() -> AnalysisResponse | None:
@@ -182,7 +189,11 @@ def export_analysis():
 @router.patch("/transactions/{transaction_id}/review")
 def patch_review(transaction_id: str, body: ReviewUpdate):
     try:
-        updated = update_review_status(transaction_id, body.reviewStatus)
+        updated = update_review_status(
+            transaction_id,
+            body.reviewStatus,
+            reviewed_by=body.reviewedBy,
+        )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 

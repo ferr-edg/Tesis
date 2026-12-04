@@ -35,3 +35,19 @@ class AnalysisResponse(AnalysisSummary):
 
 class ReviewUpdate(BaseModel):
     reviewStatus: str
+    reviewedBy: str | None = None
+
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+class UserOut(BaseModel):
+    id: str | None = None
+    username: str
+    name: str
+    role: str
+    roleLabel: str
+    initials: str
+    source: str = "supabase"

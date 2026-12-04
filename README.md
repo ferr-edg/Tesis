@@ -21,7 +21,7 @@ cd frontend
 npm run dev
 ```
 
-Abre `http://localhost:5173`. CSV de prueba: `backend/data/transacciones_minimarket.csv`.
+Abre `http://localhost:5173`. El CSV se carga desde la página, en Cargar datos. No va incluido en el backend.
 
 ## Arquitectura
 

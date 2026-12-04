@@ -1,8 +1,11 @@
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 from app.core.settings import settings
-from app.routes import analysis, health
+from app.routes import analysis, auth, health
 
 app = FastAPI(
     title="ANOMALY DETECTOR API",
@@ -15,14 +18,23 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 app.include_router(health.router)
+app.include_router(auth.router)
 app.include_router(analysis.router)
+
+FAVICON = Path(__file__).resolve().parent / "static" / "favicon.svg"
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon():
+    return FileResponse(FAVICON, media_type="image/svg+xml")
 
 
 @app.get("/")

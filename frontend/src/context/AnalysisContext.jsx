@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { simulatedTransactions } from '../data/simulatedTransactions.js'
+import { useAuth } from './AuthContext.jsx'
 import { fetchLatestAnalysis, updateTransactionReview } from '../services/api.js'
 import { buildChartsFromRows, buildDemoCharts, summarizeRows } from '../utils/charts.js'
 
@@ -21,6 +22,7 @@ function metaFromPayload(payload) {
 }
 
 export function AnalysisProvider({ children }) {
+  const { user } = useAuth()
   const [rows, setRows] = useState(simulatedTransactions)
   const [source, setSource] = useState('simulated')
   const [meta, setMeta] = useState(null)
@@ -39,7 +41,7 @@ export function AnalysisProvider({ children }) {
 
   function updateReviewStatus(id, reviewStatus) {
     setRows((current) => current.map((row) => (row.id === id ? { ...row, reviewStatus } : row)))
-    updateTransactionReview(id, reviewStatus).catch(() => {})
+    updateTransactionReview(id, reviewStatus, user?.id).catch(() => {})
   }
 
   function restoreSimulated() {

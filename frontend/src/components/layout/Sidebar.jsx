@@ -1,4 +1,6 @@
 import { NavLink } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext.jsx'
+import { ADMIN_ONLY_PATHS } from '../../data/demoUsers.js'
 
 const ITEMS = [
   { to: '/', label: 'Dashboard', icon: HomeIcon },
@@ -10,6 +12,9 @@ const ITEMS = [
 ]
 
 function Sidebar({ open, onNavigate }) {
+  const { isAdmin } = useAuth()
+  const items = ITEMS.filter((item) => isAdmin || !ADMIN_ONLY_PATHS.includes(item.to))
+
   return (
     <aside className={open ? 'sidebar open' : 'sidebar'}>
       <div className="brand">
@@ -20,7 +25,7 @@ function Sidebar({ open, onNavigate }) {
         </div>
       </div>
       <nav className="nav">
-        {ITEMS.map((item) => {
+        {items.map((item) => {
           const Icon = item.icon
           return (
             <NavLink

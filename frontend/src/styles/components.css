@@ -187,6 +187,79 @@ table.data-table {
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
 }
 
+.welcome-backdrop {
+  z-index: 50;
+  animation: welcome-fade 0.35s ease;
+}
+
+.welcome-modal {
+  width: min(620px, 100%);
+  padding: 3rem 2.4rem 2.2rem;
+  text-align: center;
+  animation: welcome-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.welcome-mark {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1.25rem;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #2aa89d, #155e57);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+
+.welcome-modal h2 {
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  font-weight: 750;
+}
+
+.welcome-lead {
+  margin: 0.5rem 0 1rem;
+  font-weight: 650;
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+
+.welcome-modal .muted {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.welcome-action {
+  margin-top: 1.6rem;
+  min-width: 200px;
+  padding: 0.8rem 1.4rem;
+  font-size: 1rem;
+}
+
+@keyframes welcome-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes welcome-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .modal header,
 .modal footer {
   padding: 1rem 1.15rem;
@@ -244,4 +317,107 @@ table.data-table {
 .range {
   width: 100%;
   accent-color: var(--color-accent);
+}
+
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.login-card {
+  width: min(560px, 100%);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 2.4rem 2rem 1.7rem;
+  text-align: center;
+  animation: welcome-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.login-card h1 {
+  font-size: 1.85rem;
+  letter-spacing: -0.03em;
+  font-weight: 750;
+}
+
+.login-intro {
+  margin: 0.55rem auto 1.15rem;
+  max-width: 34rem;
+}
+
+.login-roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.login-role {
+  border: 1px solid var(--color-border);
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 0.9rem 0.85rem;
+  cursor: pointer;
+  text-align: left;
+  color: var(--color-text);
+}
+
+.login-role:hover,
+.login-role.active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.login-role strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.login-role span {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.login-form {
+  display: grid;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.75rem 1rem;
+}
+
+.login-error {
+  margin: 0;
+  color: #9a4b12;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.login-hint {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+}
+
+.login-hint code {
+  font-size: 0.78rem;
+}
+
+.logout-btn {
+  padding: 0.42rem 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .login-roles {
+    grid-template-columns: 1fr;
+  }
 }

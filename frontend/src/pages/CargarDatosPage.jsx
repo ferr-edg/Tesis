@@ -3,6 +3,7 @@ import DataTable from '../components/common/DataTable.jsx'
 import ResultBadge from '../components/common/ResultBadge.jsx'
 import { DATA_NOTICE } from '../data/simulatedTransactions.js'
 import { useAnalysis } from '../context/AnalysisContext.jsx'
+import { useAuth } from '../context/AuthContext.jsx'
 import { uploadTransactionsCsv } from '../services/api.js'
 import { formatDate, formatMoney, formatScore } from '../utils/formatters.js'
 
@@ -36,6 +37,7 @@ const resultColumns = [
 
 function CargarDatosPage() {
   const inputRef = useRef(null)
+  const { user } = useAuth()
   const { applyAnalysis, restoreSimulated, source, meta } = useAnalysis()
   const [dragging, setDragging] = useState(false)
   const [file, setFile] = useState(null)
@@ -81,7 +83,7 @@ function CargarDatosPage() {
     setError('')
     setStatus('Enviando a FastAPI e Isolation Forest...')
     try {
-      const payload = await uploadTransactionsCsv(file, contamination)
+      const payload = await uploadTransactionsCsv(file, contamination, user?.id)
       applyAnalysis(payload)
       setAnalyzed(payload)
       setStatus(
@@ -198,8 +200,8 @@ function CargarDatosPage() {
         ) : null}
         <p className="muted" style={{ marginTop: '0.8rem' }}>
           Columnas reconocidas: id_transaccion, fecha, hora, monto, metodo_pago, categoria,
-          cantidad_productos, caja (también equivalentes en inglés). Archivo de prueba:
-          backend/data/transacciones_minimarket.csv
+          cantidad_productos, caja (también equivalentes en inglés). El archivo se envía desde
+          esta pantalla; no queda guardado en el servidor.
           {meta?.fileName ? ` · Último análisis: ${meta.fileName}` : ''}
         </p>
       </div>
