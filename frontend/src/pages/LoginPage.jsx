@@ -85,10 +85,6 @@ function LoginPage() {
             {loading ? 'Validando…' : 'Entrar'}
           </button>
         </form>
-        <p className="muted login-hint">
-          Prototipo: administrador <code>admin</code> / <code>admin123</code> · trabajador{' '}
-          <code>trabajador</code> / <code>tienda123</code>
-        </p>
       </section>
     </main>
   )
